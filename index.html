@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="라벨 사이즈 관리 홈페이지" />
+    <title>라벨 사이즈 관리</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-label="라벨 사이즈 관리">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Label Size Manager</p>
+            <h1>라벨 사이즈 관리</h1>
+          </div>
+          <div class="summary" aria-label="라벨 현황">
+            <div>
+              <span id="totalCount">0</span>
+              <small>전체 규격</small>
+            </div>
+            <div>
+              <span id="favoriteCount">0</span>
+              <small>즐겨찾기</small>
+            </div>
+          </div>
+        </header>
+
+        <section class="panel form-panel">
+          <form id="labelForm">
+            <input type="hidden" id="labelId" />
+            <div class="form-grid">
+              <label>
+                라벨명
+                <input id="labelName" required maxlength="40" placeholder="예: 택배 송장 100x150" />
+              </label>
+              <label>
+                분류
+                <select id="labelCategory">
+                  <option>배송</option>
+                  <option>상품</option>
+                  <option>바코드</option>
+                  <option>보관</option>
+                  <option>기타</option>
+                </select>
+              </label>
+              <label>
+                너비
+                <div class="unit-field">
+                  <input id="labelWidth" required type="number" min="1" step="0.1" placeholder="100" />
+                  <span>mm</span>
+                </div>
+              </label>
+              <label>
+                높이
+                <div class="unit-field">
+                  <input id="labelHeight" required type="number" min="1" step="0.1" placeholder="150" />
+                  <span>mm</span>
+                </div>
+              </label>
+              <label>
+                용지/롤
+                <input id="labelStock" maxlength="40" placeholder="예: 감열지, 아트지" />
+              </label>
+              <label>
+                프린터
+                <input id="labelPrinter" maxlength="40" placeholder="예: Zebra ZD421" />
+              </label>
+            </div>
+            <label class="notes-field">
+              메모
+              <textarea id="labelNotes" rows="3" maxlength="160" placeholder="사용처, 재고 위치, 주의사항"></textarea>
+            </label>
+            <div class="form-actions">
+              <button class="primary" type="submit" id="submitButton">규격 저장</button>
+              <button type="button" id="resetButton">새 입력</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="toolbar">
+          <label class="search-box">
+            <span>검색</span>
+            <input id="searchInput" placeholder="라벨명, 분류, 프린터 검색" />
+          </label>
+          <select id="categoryFilter" aria-label="분류 필터">
+            <option value="all">전체 분류</option>
+            <option>배송</option>
+            <option>상품</option>
+            <option>바코드</option>
+            <option>보관</option>
+            <option>기타</option>
+          </select>
+          <select id="sortSelect" aria-label="정렬">
+            <option value="updated">최근 수정순</option>
+            <option value="name">이름순</option>
+            <option value="size">면적순</option>
+          </select>
+          <button type="button" id="exportButton">엑셀 내보내기</button>
+        </section>
+
+        <section class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>즐겨찾기</th>
+                <th>라벨명</th>
+                <th>분류</th>
+                <th>사이즈</th>
+                <th>용지/롤</th>
+                <th>프린터</th>
+                <th>관리</th>
+              </tr>
+            </thead>
+            <tbody id="labelTable"></tbody>
+          </table>
+          <div class="empty-state" id="emptyState">등록된 라벨 규격이 없습니다.</div>
+        </section>
+      </section>
+    </main>
+
+    <template id="rowTemplate">
+      <tr>
+        <td><button class="icon-button favorite-button" type="button" title="즐겨찾기">☆</button></td>
+        <td>
+          <strong class="row-name"></strong>
+          <small class="row-notes"></small>
+        </td>
+        <td><span class="badge row-category"></span></td>
+        <td class="row-size"></td>
+        <td class="row-stock"></td>
+        <td class="row-printer"></td>
+        <td>
+          <div class="row-actions">
+            <button class="edit-button" type="button">수정</button>
+            <button class="delete-button" type="button">삭제</button>
+          </div>
+        </td>
+      </tr>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
